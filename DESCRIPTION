@@ -5,26 +5,33 @@ Authors@R: c(
     person("Pedro", "Baltazar", , "pedrobtz@gmail.com", role = c("aut", "cre", "cph")),
     person("D. E. Shaw Research", role = "cph",
            comment = "Random123 library, src/Random123/"),
-    person("NumPy Developers", role = "cph",
+    person("Los Alamos National Security, LLC", role = "cph",
+           comment = "Random123 compiler feature headers, src/Random123/features/pgccfeatures.h and xlcfeatures.h"),
+    person("Doug", "Whiting", role = "ctb",
+           comment = "Skein/Threefish reference code (public domain) from which src/Random123/threefry.h is derived"),
+    person("NumPy Developers", role = c("ctb", "cph"),
            comment = "ziggurat tables, src/numpyzig/, and the ziggurat sampler in src/zurand_engine.h derived from random_standard_normal()"),
-    person("Sun Microsystems, Inc.", role = "cph",
+    person("Sun Microsystems, Inc.", role = c("ctb", "cph"),
            comment = "fdlibm exp() and log1p(), src/zurand_fdlibm.h"),
-    person("Christopher D.", "McFarland", role = "cph",
-           comment = "modified ziggurat (fast_prng), from which tools/generate-mcfarland-tables.py and rng_normal(method = 'mcfarland') derive")
+    person("Christopher D.", "McFarland", role = c("ctb", "cph"),
+           comment = "modified ziggurat (fast_prng), from which tools/generate-mcfarland-tables.py and rng_normal(method = 'mcfarland') derive"),
+    person("David", "Blackman", role = "ctb",
+           comment = "xoshiro256++ reference implementation (public domain)"),
+    person("Sebastiano", "Vigna", role = "ctb",
+           comment = "xoshiro256++ reference implementation (public domain)")
   )
 Description: Fast, stateless, deterministic random number generation.
     Random values are pure functions of immutable keys and sampler
     arguments, so sampling never touches the session's global random
     number state, and output is bit-identical across platforms and thread
-    counts. The default
-    engine is xoshiro256++ (Blackman and Vigna, 2021)
+    counts. The default engine is xoshiro256++, Blackman and Vigna (2021)
     <doi:10.1145/3460772>, reseeded from the Philox counter-based generator
-    of the 'Random123' library (Salmon, Moraes, Dror and Shaw, 2011)
+    of the 'Random123' library, Salmon, Moraes, Dror and Shaw (2011)
     <doi:10.1145/2063384.2063405>; Philox and Threefry are also available
-    directly. Normal deviates use the ziggurat method (Marsaglia and Tsang,
-    2000) <doi:10.18637/jss.v005.i08>. Independent substreams are requested
-    as key vectors with rng_key(seed, n) or derived explicitly with
-    rng_fold().
+    directly. Normal deviates use the ziggurat method, Marsaglia and Tsang
+    (2000) <doi:10.18637/jss.v005.i08>. Independent substreams are
+    requested as key vectors with rng_key(seed, n) or derived explicitly
+    with rng_fold().
 License: MIT + file LICENSE
 Depends:
     R (>= 4.1)

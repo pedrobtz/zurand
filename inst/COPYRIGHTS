@@ -19,7 +19,10 @@ Files:      src/Random123/philox.h
             src/Random123/threefry.h
             src/Random123/array.h
             src/Random123/features/*.h
-Copyright:  Copyright 2010-2012, D. E. Shaw Research. All rights reserved.
+Copyright:  Copyright 2010-2016, D. E. Shaw Research. All rights reserved.
+            src/Random123/features/pgccfeatures.h and xlcfeatures.h also:
+            Copyright (c) 2013, Los Alamos National Security, LLC.
+            All rights reserved.
 License:    BSD 3-clause
 Full text:  src/Random123/LICENSE
 Source:     https://github.com/DEShawResearch/random123
@@ -33,7 +36,11 @@ a newer release. Keep it in step when re-vendoring.
 
 Provides the counter-based generators behind every sampler in this package:
 Philox4x64-10, which also reseeds the default xoshiro256pp engine, and
-Threefry4x64-13. Reference: J. K. Salmon, M. A. Moraes,
+Threefry4x64-13. Significant parts of src/Random123/threefry.h were
+copied from the Skein/Threefish reference implementation (skein.h and
+skein_block.c, NIST SHA-3 round 3), whose author, Doug Whiting (2008),
+released it to the public domain; the original header is preserved in
+the file. Reference: J. K. Salmon, M. A. Moraes,
 R. O. Dror and D. E. Shaw (2011), "Parallel random numbers: as easy as
 1, 2, 3", SC '11, <doi:10.1145/2063384.2063405>.
 
