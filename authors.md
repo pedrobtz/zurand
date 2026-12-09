@@ -7,17 +7,31 @@
 - **D. E. Shaw Research**. Copyright holder.  
   Random123 library, src/Random123/
 
-- **NumPy Developers**. Copyright holder.  
+- **Los Alamos National Security, LLC**. Copyright holder.  
+  Random123 compiler feature headers,
+  src/Random123/features/pgccfeatures.h and xlcfeatures.h
+
+- **Doug Whiting**. Contributor.  
+  Skein/Threefish reference code (public domain) from which
+  src/Random123/threefry.h is derived
+
+- **NumPy Developers**. Contributor, copyright holder.  
   ziggurat tables, src/numpyzig/, and the ziggurat sampler in
   src/zurand_engine.h derived from random_standard_normal()
 
-- **Sun Microsystems, Inc.**. Copyright holder.  
+- **Sun Microsystems, Inc.**. Contributor, copyright holder.  
   fdlibm exp() and log1p(), src/zurand_fdlibm.h
 
-- **Christopher D. McFarland**. Copyright holder.  
+- **Christopher D. McFarland**. Contributor, copyright holder.  
   modified ziggurat (fast_prng), from which
   tools/generate-mcfarland-tables.py and rng_normal(method =
   'mcfarland') derive
+
+- **David Blackman**. Contributor.  
+  xoshiro256++ reference implementation (public domain)
+
+- **Sebastiano Vigna**. Contributor.  
+  xoshiro256++ reference implementation (public domain)
 
 ## Citation
 
