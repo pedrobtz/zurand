@@ -351,6 +351,10 @@ comment (v1.24.0):
   the shared `assurance.md` rules on every pull request.
 - `cran-release.yaml`: on a push that changes `CRAN-SUBMISSION`, tags the
   submitted commit, publishes the release and opens the `.9000` bump.
+- `cran-checks.yaml`: daily at 07:17 UTC. `cran-checks.yml` keeps one
+  `cran-alert` issue for CRAN's check results; `cran-accepted.yml` (SHA
+  pinned) merges the `.9000` bump and closes out the version once CRAN
+  publishes it. Before acceptance both pass quietly.
 - `pkgdown.yaml`: the site, from r-actions' `pkgdown.yml`.
 
 The package's own workflows:
