@@ -55,6 +55,7 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       NOT_CRAN: true
       # x86_64 runners have AVX2 and R's OpenMP flags: test-simd.R fails,

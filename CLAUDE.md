@@ -342,7 +342,11 @@ comment (v1.24.0):
   GCC's default contraction; `nosuggests: true`. Its own `shuffle` job runs the
   installed suite shuffled with the three `ZURAND_EXPECT_*` switches and
   zurngtest installed.
-- `native-checks.yaml`: sanitizers, valgrind, LTO, gctorture, rchk, analyzers.
+- `native-checks.yaml`: sanitizers, valgrind, LTO, gctorture, rchk, analyzers,
+  cran-special. A pull request runs UBSan and gctorture's wide quick step
+  under a 10-minute budget; valgrind, the ASan containers, cran-special and
+  gctorture at step 100 run weekly and on dispatch, with one `gctorture`
+  issue while the schedule is red.
 - `arch.yaml`: the i386 and musl containers, weekly and on dispatch. The
   i386 leg is the only one that compiles the portable C99 `mulhilo64`
   fallback.
