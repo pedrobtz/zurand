@@ -4,8 +4,7 @@ on:
   schedule:
     - cron: "9 16 * * 0"
   workflow_dispatch:
-  # `labeled`/`unlabeled` so that adding or removing a CI label (`full-ci`,
-  # `ci:minimal`, `skip-ci:<workflow>`) reruns it.
+  # `labeled` so that adding `full-ci` starts the full set (ci.md, Lean PRs).
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
@@ -43,6 +42,10 @@ jobs:
 
   # A documentation-only pull request skips shuffle (pedrobtz/zurand#102).
   changes:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/changes.yml@v1
     with:
       name: shuffle
@@ -53,7 +56,7 @@ jobs:
   # that could hide an order dependence.
   shuffle:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
