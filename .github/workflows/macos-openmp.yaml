@@ -10,7 +10,10 @@
 on:
   # No `push:`: a pull request already checks its merge with main,
   # and the schedule checks main (r-actions README, "Pushes to main").
+  # On a pull request, only `full-ci` runs this, once; a push does not
+  # (ci.md, Lean PRs).
   pull_request:
+    types: [labeled]
 
 name: macos-openmp
 
@@ -19,13 +22,17 @@ permissions: read-all
 jobs:
   # A documentation-only pull request skips macos-openmp (pedrobtz/zurand#102).
   changes:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/changes.yml@v1
     with:
       name: macos-openmp
 
   macos-openmp:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' && needs.changes.outputs.docs-only != 'true' }}
     runs-on: macos-latest
     timeout-minutes: 20
     env:
