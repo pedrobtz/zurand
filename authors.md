@@ -38,13 +38,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/pedrobtz/zurand/blob/main/DESCRIPTION)
 
-Baltazar P (2026). *zurand: Fast Stateless Random Number Generation*. R
+Baltazar P (2027). *zurand: Fast Stateless Random Number Generation*. R
 package version 0.1.0, <https://pedrobtz.github.io/zurand/>.
 
     @Manual{,
       title = {zurand: Fast Stateless Random Number Generation},
       author = {Pedro Baltazar},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.1.0},
       url = {https://pedrobtz.github.io/zurand/},
     }
