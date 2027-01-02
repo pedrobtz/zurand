@@ -99,6 +99,19 @@ jobs:
             if [ -n "$open" ]; then
               gh issue close "$open" --repo "$REPO" --comment "Green again on ${SHA:0:7}: $RUN"
             fi
+            exit 0
+          fi
+          # A job that reached timeout-minutes is `cancelled`; that is a
+          # failure here too.
+          body="Scheduled gctorture at step 100 ended \`$RESULT\` on ${SHA:0:7}: $RUN"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$REPO" --body "$body"
+          else
+            gh label create gctorture --repo "$REPO" --color B60205 \
+              --description "Scheduled gctorture run is failing" --force
+            gh issue create --repo "$REPO" --label gctorture \
+              --title "Scheduled gctorture fails" --body "$body"
+          fi
 
   rchk:
     if: >-
